@@ -1,12 +1,20 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useMemo, memo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Sphere } from "@react-three/drei";
 import * as THREE from "three";
 
+// Pre-define star colors to avoid recreation on every render
+const STAR_COLORS = {
+  white: new THREE.Color(1, 1, 1),
+  blueWhite: new THREE.Color(0.8, 0.9, 1),
+  yellowWhite: new THREE.Color(1, 0.95, 0.8),
+  red: new THREE.Color(1, 0.7, 0.7),
+} as const;
+
 // Earth Component
-export function Earth({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
+export const Earth = memo(function Earth({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
   const earthRef = useRef<THREE.Mesh>(null);
   const orbitRef = useRef<THREE.Group>(null);
   const initialAngle = Math.random() * Math.PI * 2;
@@ -68,10 +76,10 @@ export function Earth({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitS
       </Sphere>
     </group>
   );
-}
+});
 
 // Mars Component
-export function Mars({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
+export const Mars = memo(function Mars({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
   const marsRef = useRef<THREE.Mesh>(null);
   const orbitRef = useRef<THREE.Group>(null);
   const initialAngle = Math.random() * Math.PI * 2;
@@ -114,10 +122,10 @@ export function Mars({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSp
       </Sphere>
     </group>
   );
-}
+});
 
 // Moon Component - Orbits around Earth
-export function Moon({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
+export const Moon = memo(function Moon({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
   const moonRef = useRef<THREE.Mesh>(null);
   const orbitRef = useRef<THREE.Group>(null);
   const initialAngle = Math.random() * Math.PI * 2;
@@ -166,45 +174,51 @@ export function Moon({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSp
       </Sphere>
     </group>
   );
-}
+});
 
 // Realistic Stars Component
-export function RealisticStars({ count = 2000 }: { count?: number }) {
+export const RealisticStars = memo(function RealisticStars({ count = 2000 }: { count?: number }) {
   const starsRef = useRef<THREE.Points>(null);
-  const positions = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
-  const sizes = new Float32Array(count);
+  
+  // Memoize star geometry calculations to avoid recreation on every render
+  const { positions, colors, sizes } = useMemo(() => {
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const sizes = new Float32Array(count);
 
-  for (let i = 0; i < count; i++) {
-    const i3 = i * 3;
-    // Random position in a large sphere
-    const radius = 50 + Math.random() * 100;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(Math.random() * 2 - 1);
-    
-    positions[i3] = radius * Math.sin(phi) * Math.cos(theta);
-    positions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-    positions[i3 + 2] = radius * Math.cos(phi);
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      // Random position in a large sphere
+      const radius = 50 + Math.random() * 100;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(Math.random() * 2 - 1);
+      
+      positions[i3] = radius * Math.sin(phi) * Math.cos(theta);
+      positions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+      positions[i3 + 2] = radius * Math.cos(phi);
 
-    // Realistic star colors (white, blue, yellow, red)
-    const starType = Math.random();
-    let color: THREE.Color;
-    if (starType < 0.6) {
-      color = new THREE.Color(1, 1, 1); // White
-    } else if (starType < 0.8) {
-      color = new THREE.Color(0.8, 0.9, 1); // Blue-white
-    } else if (starType < 0.95) {
-      color = new THREE.Color(1, 0.95, 0.8); // Yellow-white
-    } else {
-      color = new THREE.Color(1, 0.7, 0.7); // Red
+      // Realistic star colors using pre-defined constants
+      const starType = Math.random();
+      let color: THREE.Color;
+      if (starType < 0.6) {
+        color = STAR_COLORS.white;
+      } else if (starType < 0.8) {
+        color = STAR_COLORS.blueWhite;
+      } else if (starType < 0.95) {
+        color = STAR_COLORS.yellowWhite;
+      } else {
+        color = STAR_COLORS.red;
+      }
+
+      colors[i3] = color.r;
+      colors[i3 + 1] = color.g;
+      colors[i3 + 2] = color.b;
+
+      sizes[i] = Math.random() * 0.5 + 0.1;
     }
 
-    colors[i3] = color.r;
-    colors[i3 + 1] = color.g;
-    colors[i3 + 2] = color.b;
-
-    sizes[i] = Math.random() * 0.5 + 0.1;
-  }
+    return { positions, colors, sizes };
+  }, [count]);
 
   return (
     <points ref={starsRef}>
@@ -231,5 +245,5 @@ export function RealisticStars({ count = 2000 }: { count?: number }) {
       />
     </points>
   );
-}
+});
 

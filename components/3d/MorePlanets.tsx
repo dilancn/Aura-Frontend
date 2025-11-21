@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, memo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Sphere, Torus } from "@react-three/drei";
 import * as THREE from "three";
 
 // Saturn Component with Rings
-export function Saturn({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
+export const Saturn = memo(function Saturn({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
   const saturnRef = useRef<THREE.Mesh>(null);
   const ringRef = useRef<THREE.Mesh>(null);
   const orbitRef = useRef<THREE.Group>(null);
@@ -75,10 +75,10 @@ export function Saturn({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbit
       </Torus>
     </group>
   );
-}
+});
 
 // Jupiter Component
-export function Jupiter({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
+export const Jupiter = memo(function Jupiter({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
   const jupiterRef = useRef<THREE.Mesh>(null);
   const orbitRef = useRef<THREE.Group>(null);
   const initialAngle = Math.random() * Math.PI * 2;
@@ -130,10 +130,10 @@ export function Jupiter({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbi
       </Sphere>
     </group>
   );
-}
+});
 
 // Venus Component
-export function Venus({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
+export const Venus = memo(function Venus({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitSpeed: number }) {
   const venusRef = useRef<THREE.Mesh>(null);
   const orbitRef = useRef<THREE.Group>(null);
   const initialAngle = Math.random() * Math.PI * 2;
@@ -175,5 +175,5 @@ export function Venus({ orbitRadius, orbitSpeed }: { orbitRadius: number; orbitS
       </Sphere>
     </group>
   );
-}
+});
 

@@ -1,48 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, CheckCircle, AlertCircle, Send } from "lucide-react";
+import { useNewsletter } from "@/lib/hooks/useNewsletter";
 
 interface NewsletterProps {
   variant?: "default" | "compact";
 }
 
 export default function Newsletter({ variant = "default" }: NewsletterProps) {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [message, setMessage] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      setStatus("error");
-      setMessage("Please enter a valid email address");
-      return;
-    }
-
-    setStatus("loading");
-
-    // Simulate API call
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setStatus("success");
-      setMessage("Thanks for subscribing!");
-      setEmail("");
-      
-      // Reset after 5 seconds
-      setTimeout(() => {
-        setStatus("idle");
-        setMessage("");
-      }, 5000);
-    } catch (error) {
-      setStatus("error");
-      setMessage("Something went wrong. Please try again.");
-    }
-  };
+  const { email, setEmail, status, message, handleSubmit } = useNewsletter();
 
   if (variant === "compact") {
     return (

@@ -1,25 +1,26 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, memo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-export default function ColorfulParticles({ count = 500 }: { count?: number }) {
+// Pre-define color palette to avoid recreation
+const COLOR_PALETTE = [
+  new THREE.Color("#06b6d4"), // cyan
+  new THREE.Color("#d946ef"), // fuchsia
+  new THREE.Color("#22d3ee"), // sky cyan
+  new THREE.Color("#a855f7"), // purple
+  new THREE.Color("#3b82f6"), // blue
+  new THREE.Color("#ec4899"), // pink
+] as const;
+
+export default memo(function ColorfulParticles({ count = 500 }: { count?: number }) {
   const meshRef = useRef<THREE.Points>(null);
 
   const particles = useMemo(() => {
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
-
-    const colorPalette = [
-      new THREE.Color("#06b6d4"), // cyan
-      new THREE.Color("#d946ef"), // fuchsia
-      new THREE.Color("#22d3ee"), // sky cyan
-      new THREE.Color("#a855f7"), // purple
-      new THREE.Color("#3b82f6"), // blue
-      new THREE.Color("#ec4899"), // pink
-    ];
 
     for (let i = 0; i < count; i++) {
       // Position in a sphere
@@ -32,7 +33,7 @@ export default function ColorfulParticles({ count = 500 }: { count?: number }) {
       positions[i * 3 + 2] = radius * Math.cos(phi);
 
       // Random color from palette
-      const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+      const color = COLOR_PALETTE[Math.floor(Math.random() * COLOR_PALETTE.length)];
       colors[i * 3] = color.r;
       colors[i * 3 + 1] = color.g;
       colors[i * 3 + 2] = color.b;
@@ -87,5 +88,5 @@ export default function ColorfulParticles({ count = 500 }: { count?: number }) {
       />
     </points>
   );
-}
+});
 

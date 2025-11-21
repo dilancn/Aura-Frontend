@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, memo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Sphere, Box } from "@react-three/drei";
 import * as THREE from "three";
 
 // Satellite Component - Random movement
-export function Satellite({ position, speed }: { position: [number, number, number]; speed: number }) {
+export const Satellite = memo(function Satellite({ position, speed }: { position: [number, number, number]; speed: number }) {
   const satRef = useRef<THREE.Group>(null);
   const solarPanel1Ref = useRef<THREE.Mesh>(null);
   const solarPanel2Ref = useRef<THREE.Mesh>(null);
@@ -72,10 +72,10 @@ export function Satellite({ position, speed }: { position: [number, number, numb
       </Box>
     </group>
   );
-}
+});
 
 // Meteorite Component with Fire Trail
-export function Meteorite({ position, direction, speed }: { position: [number, number, number]; direction: [number, number, number]; speed: number }) {
+export const Meteorite = memo(function Meteorite({ position, direction, speed }: { position: [number, number, number]; direction: [number, number, number]; speed: number }) {
   const meteorRef = useRef<THREE.Mesh>(null);
   const trailRef = useRef<THREE.Points>(null);
   const groupRef = useRef<THREE.Group>(null);
@@ -157,10 +157,10 @@ export function Meteorite({ position, direction, speed }: { position: [number, n
       </Sphere>
     </group>
   );
-}
+});
 
 // Starfall/Shooting Star Component
-export function Starfall({ position, direction, speed }: { position: [number, number, number]; direction: [number, number, number]; speed: number }) {
+export const Starfall = memo(function Starfall({ position, direction, speed }: { position: [number, number, number]; direction: [number, number, number]; speed: number }) {
   const starRef = useRef<THREE.Mesh>(null);
   const trailRef = useRef<THREE.LineSegments>(null);
   const groupRef = useRef<THREE.Group>(null);
@@ -222,10 +222,10 @@ export function Starfall({ position, direction, speed }: { position: [number, nu
       </lineSegments>
     </group>
   );
-}
+});
 
 // Asteroid Component - Random floating
-export function Asteroid({ position, size, speed }: { position: [number, number, number]; size: number; speed: number }) {
+export const Asteroid = memo(function Asteroid({ position, size, speed }: { position: [number, number, number]; size: number; speed: number }) {
   const asteroidRef = useRef<THREE.Mesh>(null);
   const groupRef = useRef<THREE.Group>(null);
   const initialAngle = Math.random() * Math.PI * 2;
@@ -261,5 +261,5 @@ export function Asteroid({ position, size, speed }: { position: [number, number,
       </Sphere>
     </group>
   );
-}
+});
 

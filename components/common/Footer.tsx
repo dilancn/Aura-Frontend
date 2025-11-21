@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, CheckCircle, AlertCircle } from "lucide-react";
+import { useNewsletter } from "@/lib/hooks/useNewsletter";
 
 const socialLinks = [
   { name: "Twitter", href: "#", icon: "𝕏" },
@@ -13,6 +14,7 @@ const socialLinks = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { email, setEmail, status, message, handleSubmit } = useNewsletter();
 
   return (
     <footer className="relative border-t border-white/10 bg-gradient-to-b from-black/40 to-black/60 backdrop-blur-sm">
@@ -88,18 +90,53 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1 lg:col-span-3">
             <div>
               <h5 className="text-xs font-bold text-gray-400 mb-3 uppercase tracking-wider">Newsletter</h5>
-              <div className="space-y-2">
-                <input
-                  type="email"
-                  placeholder="Email address"
-                  className="w-full px-3 py-3 bg-white/5 border border-white/10 rounded-lg text-gray-100 placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
-                />
-                <button className="w-full px-3 py-3 bg-transparent hover:bg-gradient-to-r hover:from-primary hover:to-secondary text-white font-medium rounded-lg transition-all text-sm border border-transparent relative group overflow-hidden">
+              <form onSubmit={handleSubmit} className="space-y-2">
+                <div className="relative">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Email address"
+                    disabled={status === "loading" || status === "success"}
+                    className="w-full px-3 py-3 bg-white/5 border border-white/10 rounded-lg text-gray-100 placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all disabled:opacity-50"
+                  />
+                  {status === "success" && (
+                    <CheckCircle className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500" />
+                  )}
+                  {status === "error" && (
+                    <AlertCircle className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />
+                  )}
+                </div>
+                <button 
+                  type="submit"
+                  disabled={status === "loading" || status === "success" || !email}
+                  className="w-full px-3 py-3 bg-transparent hover:bg-gradient-to-r hover:from-primary hover:to-secondary text-white font-medium rounded-lg transition-all text-sm border border-transparent relative group overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
+                >
                   <div className="absolute inset-0 rounded-lg p-[1px] bg-gradient-to-r from-primary to-secondary -z-10" />
                   <div className="absolute inset-[1px] bg-black rounded-lg -z-10 group-hover:bg-transparent transition-colors duration-300" />
-                  <span className="relative z-10 group-hover:text-white transition-colors">Subscribe</span>
+                  <span className="relative z-10 group-hover:text-white transition-colors">
+                    {status === "loading" ? (
+                      <div className="flex items-center justify-center gap-2">
+                        <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        Loading...
+                      </div>
+                    ) : status === "success" ? (
+                      "Subscribed!"
+                    ) : (
+                      "Subscribe"
+                    )}
+                  </span>
                 </button>
-              </div>
+                {message && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`text-xs mt-1 ${status === "error" ? "text-red-400" : "text-green-400"}`}
+                  >
+                    {message}
+                  </motion.p>
+                )}
+              </form>
             </div>
           </div>
         </div>

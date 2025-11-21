@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, memo } from "react";
 
 interface AnimatedTextProps {
   children: ReactNode;
@@ -10,7 +10,7 @@ interface AnimatedTextProps {
   variant?: "word" | "letter" | "fade";
 }
 
-export default function AnimatedText({
+export default memo(function AnimatedText({
   children,
   className = "",
   delay = 0,
@@ -75,6 +75,6 @@ export default function AnimatedText({
       ))}
     </motion.span>
   );
-}
+});
 
 

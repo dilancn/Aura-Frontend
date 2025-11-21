@@ -1,8 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import { ReactNode } from "react";
+import { useRef, useEffect, useState, memo, ReactNode } from "react";
 
 interface StatCardProps {
   value: string;
@@ -11,7 +10,7 @@ interface StatCardProps {
   delay?: number;
 }
 
-export default function StatCard({ value, label, icon, delay = 0 }: StatCardProps) {
+export default memo(function StatCard({ value, label, icon, delay = 0 }: StatCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [displayValue, setDisplayValue] = useState("0");
@@ -113,4 +112,4 @@ export default function StatCard({ value, label, icon, delay = 0 }: StatCardProp
       </div>
     </motion.div>
   );
-}
+});

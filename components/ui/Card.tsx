@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, memo } from "react";
 import { cn } from "@/lib/utils";
 
 interface CardProps {
@@ -11,7 +11,7 @@ interface CardProps {
   delay?: number;
 }
 
-export default function Card({
+export default memo(function Card({
   children,
   className,
   hover = true,
@@ -33,6 +33,6 @@ export default function Card({
       {children}
     </motion.div>
   );
-}
+});
 
 

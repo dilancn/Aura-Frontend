@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, HTMLMotionProps } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, memo } from "react";
 import { cn } from "@/lib/utils";
 
 interface ButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
@@ -10,7 +10,7 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
   children: ReactNode;
 }
 
-export default function Button({
+export default memo(function Button({
   variant = "primary",
   size = "md",
   className,
@@ -56,6 +56,6 @@ export default function Button({
       <span className={variant === "gradient" ? "relative z-10" : ""}>{children}</span>
     </motion.button>
   );
-}
+});
 
 

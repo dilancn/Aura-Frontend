@@ -131,36 +131,42 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card delay={0.1} hover>
-                <div className="text-4xl mb-4">⚡</div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-200">
-                  Lightning Fast
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  Process and visualize data in real-time with our optimized
-                  infrastructure.
-                </p>
+                <div className="text-center">
+                  <div className="text-4xl mb-4">⚡</div>
+                  <h3 className="text-xl font-semibold mb-3 text-gray-200">
+                    Lightning Fast
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Process and visualize data in real-time with our optimized
+                    infrastructure.
+                  </p>
+                </div>
               </Card>
 
               <Card delay={0.2} hover>
-                <div className="text-4xl mb-4">🎨</div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-200">
-                  Beautiful Design
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  Create stunning visualizations that captivate and engage your
-                  audience.
-                </p>
+                <div className="text-center">
+                  <div className="text-4xl mb-4">🎨</div>
+                  <h3 className="text-xl font-semibold mb-3 text-gray-200">
+                    Beautiful Design
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Create stunning visualizations that captivate and engage your
+                    audience.
+                  </p>
+                </div>
               </Card>
 
               <Card delay={0.3} hover>
-                <div className="text-4xl mb-4">🔒</div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-200">
-                  Secure & Reliable
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  Enterprise-grade security with 99.9% uptime guarantee for your
-                  peace of mind.
-                </p>
+                <div className="text-center">
+                  <div className="text-4xl mb-4">🔒</div>
+                  <h3 className="text-xl font-semibold mb-3 text-gray-200">
+                    Secure & Reliable
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Enterprise-grade security with 99.9% uptime guarantee for your
+                    peace of mind.
+                  </p>
+                </div>
               </Card>
             </div>
           </div>
@@ -251,13 +257,15 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
               <Card key={index} delay={index * 0.1} hover>
-                <div className="text-5xl mb-6">{feature.icon}</div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-200">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  {feature.description}
-                </p>
+                <div className="text-center">
+                  <div className="text-5xl mb-6">{feature.icon}</div>
+                  <h3 className="text-xl font-semibold mb-3 text-gray-200">
+                    {feature.title}
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
               </Card>
             ))}
           </div>

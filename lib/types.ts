@@ -129,3 +129,42 @@ export interface ShopContextType {
   setIsDrawerOpen: (open: boolean) => void;
 }
 
+/**
+ * API Architecture Types for Future WordPress GraphQL Integration
+ */
+
+/**
+ * Generic API response wrapper for WordPress GraphQL
+ * @template T - The data type being returned
+ */
+export interface WordPressApiResponse<T> {
+  data?: T;
+  errors?: Array<{ message: string; extensions?: Record<string, unknown> }>;
+}
+
+/**
+ * Newsletter subscription payload
+ * TODO: Map to WordPress GraphQL mutation when backend is ready
+ * 
+ * @example
+ * mutation SubscribeNewsletter($email: String!) {
+ *   subscribeNewsletter(input: { email: $email }) {
+ *     success
+ *     message
+ *   }
+ * }
+ */
+export interface NewsletterSubscription {
+  email: string;
+  timestamp?: string;
+  source?: "homepage" | "footer";
+}
+
+/**
+ * Newsletter API response
+ */
+export interface NewsletterResponse {
+  success: boolean;
+  message?: string;
+}
+
